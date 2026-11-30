@@ -3,7 +3,7 @@
 # rustup toolchain it asks for, so that library is left unresolved here.
 {
   lib,
-  stdenvNoCC,
+  stdenv,
   fetchurl,
   autoPatchelfHook,
 }: let
@@ -21,16 +21,18 @@
       hash = "sha256-hOK2WoVx0KqoT+H+oVSr2/iO//9k5ZqJCr+x1VSteKE=";
     };
   };
-  target = targets.${stdenvNoCC.hostPlatform.system};
+  target = targets.${stdenv.hostPlatform.system};
 in
-  stdenvNoCC.mkDerivation rec {
+  stdenv.mkDerivation rec {
     pname = "cargo-hawk";
     version = "0.1.18";
     src = fetchurl {
       url = "https://github.com/astral-sh/hawk/releases/download/${version}/cargo-hawk-${target.triple}.tar.gz";
       inherit (target) hash;
     };
-    nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
+    nativeBuildInputs = lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
+    # libgcc_s for the Linux binaries.
+    buildInputs = lib.optional stdenv.hostPlatform.isLinux stdenv.cc.cc.lib;
     autoPatchelfIgnoreMissingDeps = ["librustc_driver-*.so"];
     installPhase = ''
       install -Dm755 -t $out/bin cargo-hawk cargo-hawk-driver cargo-hawk-rustdoc
