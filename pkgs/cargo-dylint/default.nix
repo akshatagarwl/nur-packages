@@ -16,6 +16,9 @@ rustPlatform.buildRustPackage rec {
   cargoHash = "sha256-djxEyVPoFysY615fmXqTyN8AIPKx1oEMirEBsC9LoOw=";
   nativeBuildInputs = [pkg-config];
   buildInputs = [libgit2 openssl];
+  # Fetch dylint_driver from crates.io at run time, as a `cargo install` would;
+  # otherwise dylint's build script wants the driver from its source checkout.
+  buildFeatures = ["dylint/__driver_from_crates_io"];
   # Upstream tests need network access or a rustup toolchain.
   doCheck = false;
   meta = {
