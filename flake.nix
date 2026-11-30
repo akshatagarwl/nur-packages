@@ -1,5 +1,5 @@
 {
-  description = "My personal NUR repository";
+  description = "akshatagarwl's NUR packages: Rust and Go developer tools";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   outputs = { self, nixpkgs }:
     let
@@ -11,6 +11,7 @@
       });
       packages = forAllSystems (system: nixpkgs.lib.filterAttrs (_: v: nixpkgs.lib.isDerivation v) self.legacyPackages.${system});
       nixosModules = import ./nixos-modules;
+      overlays = import ./overlays;
       # homeModules = import ./home-modules;
       # darwinModules = import ./darwin-modules;
       # flakeModules = import ./flake-modules;

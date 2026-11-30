@@ -1,37 +1,34 @@
-# nur-packages-template
-
-**A template for [NUR](https://github.com/nix-community/NUR) repositories**
-
-## Setup
-
-1. Click on [Use this template](https://github.com/nix-community/nur-packages-template/generate) to start a repo based on this template. (Do _not_ fork it.)
-2. Add your packages to the [pkgs](./pkgs) directory and to
-   [default.nix](./default.nix)
-   * Remember to mark the broken packages as `broken = true;` in the `meta`
-     attribute, or travis (and consequently caching) will fail!
-   * Library functions, modules and overlays go in the respective directories
-3. Choose your CI: Depending on your preference you can use github actions (recommended) or [Travis ci](https://travis-ci.com).
-   - Github actions: Change your NUR repo name and optionally add a cachix name in [.github/workflows/build.yml](./.github/workflows/build.yml) and change the cron timer
-     to a random value as described in the file
-   - Travis ci: Change your NUR repo name and optionally your cachix repo name in 
-   [.travis.yml](./.travis.yml). Than enable travis in your repo. You can add a cron job in the repository settings on travis to keep your cachix cache fresh
-5. Change your travis and cachix names on the README template section and delete
-   the rest
-6. [Add yourself to NUR](https://github.com/nix-community/NUR#how-to-add-your-own-repository)
-
-## README template
-
 # nur-packages
 
-**My personal [NUR](https://github.com/nix-community/NUR) repository**
+[![Build and populate cache](https://github.com/akshatagarwl/nur-packages/actions/workflows/build.yml/badge.svg)](https://github.com/akshatagarwl/nur-packages/actions/workflows/build.yml)
 
-<!-- Remove this if you don't use github actions -->
-![Build and populate cache](https://github.com/<YOUR-GITHUB-USER>/nur-packages/workflows/Build%20and%20populate%20cache/badge.svg)
+My [NUR](https://github.com/nix-community/NUR) repository: developer tools that nixpkgs does not ship. Built on x86_64-linux and aarch64-darwin.
 
-<!--
-Uncomment this if you use travis:
+| Package | What it does |
+| --- | --- |
+| `benchstat` | Statistical summaries and A/B comparisons of Go benchmarks |
+| `cargo-dylint` | Run Rust lints from dynamic libraries |
+| `cargo-hawk` | Workspace-aware public API lints (upstream release binaries) |
+| `cargo-unused-allow` | Find unused `#[allow(...)]` attributes |
+| `cargo-workspace-unused-pub` | Find unused `pub` items in a Rust workspace |
+| `pmat` | Code quality and AI context toolkit |
+| `telemetrygen` | Generate OpenTelemetry traces, metrics and logs |
+| `warnalyzer` | Find unused code across a multi-crate Rust project |
 
-[![Build Status](https://travis-ci.com/<YOUR_TRAVIS_USERNAME>/nur-packages.svg?branch=master)](https://travis-ci.com/<YOUR_TRAVIS_USERNAME>/nur-packages)
--->
-[![Cachix Cache](https://img.shields.io/badge/cachix-<YOUR_CACHIX_CACHE_NAME>-blue.svg)](https://<YOUR_CACHIX_CACHE_NAME>.cachix.org)
+## Use
 
+Through NUR:
+
+```nix
+nur.repos.akshatagarwl.cargo-dylint
+```
+
+As a flake:
+
+```nix
+inputs.akshatagarwl-nur.url = "github:akshatagarwl/nur-packages";
+# then: akshatagarwl-nur.packages.${system}.pmat
+# or the overlay: akshatagarwl-nur.overlays.default
+```
+
+`cargo-dylint` and `cargo-hawk` load lints into a rustup toolchain at run time, so they need rustup on `PATH`.
