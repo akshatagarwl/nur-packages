@@ -4,6 +4,8 @@
   fetchCrate,
   pkg-config,
   zstd,
+  aws-lc,
+  sqlite,
 }:
 rustPlatform.buildRustPackage rec {
   pname = "pmat";
@@ -19,7 +21,7 @@ rustPlatform.buildRustPackage rec {
   };
   cargoHash = "sha256-UseNRjmSVk5+YwJXBacDS9oZDj4kOOfkcRiaIkkMcXc=";
   nativeBuildInputs = [pkg-config];
-  buildInputs = [zstd];
+  buildInputs = [zstd aws-lc sqlite];
   # Upstream tests need network access or a rustup toolchain.
   doCheck = false;
   meta = {
