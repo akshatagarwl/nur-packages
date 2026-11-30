@@ -21,7 +21,7 @@ jobs:
       # Caching turns on once the akshatagarwl Cachix cache's token is a repository secret.
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
         with:
           nix_path: "${{ matrix.nixPath }}"
