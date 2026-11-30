@@ -10,7 +10,12 @@ rustPlatform.buildRustPackage rec {
   version = "3.46.0";
   src = fetchCrate {
     inherit pname version;
-    hash = "sha256-r6Wcw8dU1B5noHuVuOd6fT0IuU1X8TXflTyvsZofc0M=";
+    # The crate ships ROADMAP.yaml and roadmap.yaml, which collide on macOS
+    # file systems and give a different hash there. The build reads neither.
+    postFetch = ''
+      rm -f $out/ROADMAP.yaml $out/roadmap.yaml
+    '';
+    hash = "sha256-uVmy13loPKaDxuJqhb5svuPmCS3R11tn9QCS20F1DRA=";
   };
   cargoHash = "sha256-UseNRjmSVk5+YwJXBacDS9oZDj4kOOfkcRiaIkkMcXc=";
   nativeBuildInputs = [pkg-config];
