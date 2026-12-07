@@ -30,7 +30,7 @@ jobs:
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
       - name: Show nixpkgs version
         run: nix-instantiate --eval -E '(import <nixpkgs> {}).lib.version'
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18
         if: env.CACHIX_AUTH_TOKEN != ''
         with:
           name: akshatagarwl
