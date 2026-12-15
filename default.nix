@@ -21,12 +21,14 @@ in {
   nixosModules = import ./nixos-modules;
   overlays = import ./overlays;
 
+  agent-vault = callPackage ./pkgs/agent-vault;
   benchstat = callPackage ./pkgs/benchstat;
   cargo-dylint = callPackage ./pkgs/cargo-dylint;
   cargo-hawk = callPackage ./pkgs/cargo-hawk;
   cargo-unused-allow = callPackage ./pkgs/cargo-unused-allow;
   cargo-workspace-unused-pub = callPackage ./pkgs/cargo-workspace-unused-pub;
   pmat = callPackage ./pkgs/pmat;
+  rexboard = callPackage ./pkgs/rexboard;
   telemetrygen = callPackage ./pkgs/telemetrygen;
   warnalyzer = callPackage ./pkgs/warnalyzer;
 }
