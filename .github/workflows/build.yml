@@ -33,7 +33,7 @@ jobs:
             extra-trusted-public-keys = akshat-sigiro-builds.cachix.org-1:YjaKP3P+EoMjSjDAN1yI5U5dbZr5l9yNI5qeFphJvA8=
       - name: Show nixpkgs version
         run: nix-instantiate --eval -E '(import <nixpkgs> {}).lib.version'
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18
         if: env.CACHIX_AUTH_TOKEN != ''
         with:
           name: akshatagarwl
