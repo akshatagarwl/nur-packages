@@ -22,6 +22,7 @@ in {
   overlays = import ./overlays;
 
   agent-vault = callPackage ./pkgs/agent-vault;
+  ardia = callPackage ./pkgs/ardia;
   backplane = callPackage ./pkgs/backplane;
   benchstat = callPackage ./pkgs/benchstat;
   cargo-dylint = callPackage ./pkgs/cargo-dylint;
